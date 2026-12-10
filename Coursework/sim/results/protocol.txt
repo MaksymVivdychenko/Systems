@@ -1,0 +1,24 @@
+  t, хв  подія  перехід                    черги       | оператори
+   0,00  вхід   Generator.Arrive           0 0 0 0 0 0 | 0 0 0 0 0
+  13,14  вихід  Generator.Arrive           1 0 0 0 0 0 | 0 0 0 0 0
+  13,14  вхід   Generator.Arrive           1 0 0 0 0 0 | 0 0 0 0 0
+  13,14  вхід   Operator1.Process          0 0 0 0 0 0 | 1 0 0 0 0
+  17,26  вихід  Operator1.Process          0 1 1 0 0 0 | 0 0 0 0 0
+  17,26  вхід   Operator2.Process          0 0 1 0 0 0 | 0 1 0 0 0
+  17,26  вхід   Operator3.Process          0 0 0 0 0 0 | 0 1 1 0 0
+  25,04  вихід  Operator3.Process          0 0 0 0 1 0 | 0 1 0 0 0
+  36,31  вихід  Generator.Arrive           1 0 0 0 1 0 | 0 1 0 0 0
+  36,31  вхід   Generator.Arrive           1 0 0 0 1 0 | 0 1 0 0 0
+  36,31  вхід   Operator1.Process          0 0 0 0 1 0 | 1 1 0 0 0
+  37,86  вихід  Operator1.Process          0 1 1 0 1 0 | 0 1 0 0 0
+  37,86  вхід   Operator3.Process          0 1 0 0 1 0 | 0 1 1 0 0
+  38,17  вихід  Operator3.Process          0 1 0 0 2 0 | 0 1 0 0 0
+  38,56  вихід  Operator2.Process          0 1 0 1 2 0 | 0 0 0 0 0
+  38,56  вхід   Operator2.Process          0 0 0 1 2 0 | 0 1 0 0 0
+  38,56  вхід   Operator4.AssembleDamaged  0 0 0 0 1 0 | 0 1 0 1 0
+  38,80  вихід  Operator4.AssembleDamaged  0 0 0 0 1 1 | 0 1 0 0 0
+  38,80  вхід   Operator5.Process          0 0 0 0 1 0 | 0 1 0 0 1
+  45,35  вихід  Operator2.Process          0 0 0 1 1 0 | 0 0 0 0 1
+  45,35  вхід   Operator4.AssembleOK       0 0 0 0 0 0 | 0 0 0 1 1
+  45,65  вихід  Operator4.AssembleOK       0 0 0 0 0 0 | 0 0 0 0 1
+  52,92  вихід  Operator5.Process          0 0 0 0 0 0 | 0 0 0 0 0

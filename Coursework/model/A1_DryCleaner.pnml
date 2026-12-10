@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="A1_DryCleaner" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>A1_DryCleaner</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Generator</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="180" index="0" modelId="G" name="Generator" priority="0" width="360" x="-60" y="-110"/>
+      </toolspecific>
+      <place id="g_ready">
+        <name>
+          <text>Ready</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </place>
+      <referencePlace id="g_out" ref="o1_q">
+        <name>
+          <text>Out</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="240" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="g_arrive">
+        <name>
+          <text>Arrive</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>10.0</timeDelay>
+          <delayMeanValue>10.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="120" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="a_g_ready_g_arrive" source="g_ready" target="g_arrive">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_g_arrive_g_ready" source="g_arrive" target="g_ready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_g_arrive_g_out" source="g_arrive" target="g_out">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Operator1</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="290" index="1" modelId="O1" name="Operator1" priority="0" width="380" x="360" y="-170"/>
+      </toolspecific>
+      <place id="o1_q">
+        <name>
+          <text>Queue</text>
+        </name>
+        <graphics>
+          <position x="420" y="0"/>
+        </graphics>
+      </place>
+      <place id="o1_free">
+        <name>
+          <text>Free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="540" y="-100"/>
+        </graphics>
+      </place>
+      <referencePlace id="o1_j" ref="o2_q">
+        <name>
+          <text>Jackets</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="680" y="-70"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="o1_b" ref="o3_q">
+        <name>
+          <text>Trousers</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="680" y="70"/>
+        </graphics>
+      </referencePlace>
+      <transition id="o1_proc">
+        <name>
+          <text>Process</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>6.0</timeDelay>
+          <delayMeanValue>6.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="540" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="a_o1_q_o1_proc" source="o1_q" target="o1_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o1_free_o1_proc" source="o1_free" target="o1_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o1_proc_o1_free" source="o1_proc" target="o1_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o1_proc_o1_j" source="o1_proc" target="o1_j">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o1_proc_o1_b" source="o1_proc" target="o1_b">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Operator2</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="220" index="2" modelId="O2" name="Operator2" priority="0" width="360" x="800" y="-380"/>
+      </toolspecific>
+      <place id="o2_q">
+        <name>
+          <text>Queue</text>
+        </name>
+        <graphics>
+          <position x="860" y="-230"/>
+        </graphics>
+      </place>
+      <place id="o2_free">
+        <name>
+          <text>Free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="980" y="-320"/>
+        </graphics>
+      </place>
+      <referencePlace id="o2_done" ref="o4_j">
+        <name>
+          <text>Done</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <transition id="o2_proc">
+        <name>
+          <text>Process</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="980" y="-230"/>
+        </graphics>
+      </transition>
+      <arc id="a_o2_q_o2_proc" source="o2_q" target="o2_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o2_free_o2_proc" source="o2_free" target="o2_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o2_proc_o2_free" source="o2_proc" target="o2_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o2_proc_o2_done" source="o2_proc" target="o2_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>Operator3</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="220" index="3" modelId="O3" name="Operator3" priority="0" width="360" x="800" y="120"/>
+      </toolspecific>
+      <place id="o3_q">
+        <name>
+          <text>Queue</text>
+        </name>
+        <graphics>
+          <position x="860" y="270"/>
+        </graphics>
+      </place>
+      <place id="o3_free">
+        <name>
+          <text>Free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="980" y="180"/>
+        </graphics>
+      </place>
+      <referencePlace id="o3_done" ref="o4_b">
+        <name>
+          <text>Done</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="270"/>
+        </graphics>
+      </referencePlace>
+      <transition id="o3_proc">
+        <name>
+          <text>Process</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>4.0</timeDelay>
+          <delayMeanValue>4.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="980" y="270"/>
+        </graphics>
+      </transition>
+      <arc id="a_o3_q_o3_proc" source="o3_q" target="o3_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o3_free_o3_proc" source="o3_free" target="o3_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o3_proc_o3_free" source="o3_proc" target="o3_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o3_proc_o3_done" source="o3_proc" target="o3_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object4">
+      <name>
+        <text>Operator4</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="400" index="4" modelId="O4" name="Operator4" priority="0" width="400" x="1220" y="-270"/>
+      </toolspecific>
+      <place id="o4_j">
+        <name>
+          <text>Jackets</text>
+        </name>
+        <graphics>
+          <position x="1280" y="-70"/>
+        </graphics>
+      </place>
+      <place id="o4_b">
+        <name>
+          <text>Trousers</text>
+        </name>
+        <graphics>
+          <position x="1280" y="70"/>
+        </graphics>
+      </place>
+      <place id="o4_free">
+        <name>
+          <text>Free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="1400" y="-200"/>
+        </graphics>
+      </place>
+      <place id="o4_ret">
+        <name>
+          <text>Returned</text>
+        </name>
+        <graphics>
+          <position x="1560" y="-70"/>
+        </graphics>
+      </place>
+      <referencePlace id="o4_dmgout" ref="o5_q">
+        <name>
+          <text>Damaged</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1560" y="70"/>
+        </graphics>
+      </referencePlace>
+      <transition id="o4_ok">
+        <name>
+          <text>AssembleOK</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <probability>0.855</probability>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1420" y="-70"/>
+        </graphics>
+      </transition>
+      <transition id="o4_dmg">
+        <name>
+          <text>AssembleDamaged</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>8.0</timeDelay>
+          <delayMeanValue>8.0</delayMeanValue>
+          <probability>0.145</probability>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1420" y="70"/>
+        </graphics>
+      </transition>
+      <arc id="a_o4_j_o4_ok" source="o4_j" target="o4_ok">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_b_o4_ok" source="o4_b" target="o4_ok">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_free_o4_ok" source="o4_free" target="o4_ok">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_j_o4_dmg" source="o4_j" target="o4_dmg">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_b_o4_dmg" source="o4_b" target="o4_dmg">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_free_o4_dmg" source="o4_free" target="o4_dmg">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_ok_o4_free" source="o4_ok" target="o4_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_dmg_o4_free" source="o4_dmg" target="o4_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_ok_o4_ret" source="o4_ok" target="o4_ret">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o4_dmg_o4_dmgout" source="o4_dmg" target="o4_dmgout">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object5">
+      <name>
+        <text>Operator5</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="220" index="5" modelId="O5" name="Operator5" priority="0" width="360" x="1660" y="-80"/>
+      </toolspecific>
+      <place id="o5_q">
+        <name>
+          <text>Queue</text>
+        </name>
+        <graphics>
+          <position x="1720" y="70"/>
+        </graphics>
+      </place>
+      <place id="o5_free">
+        <name>
+          <text>Free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="1840" y="-20"/>
+        </graphics>
+      </place>
+      <place id="o5_done">
+        <name>
+          <text>Done</text>
+        </name>
+        <graphics>
+          <position x="1960" y="70"/>
+        </graphics>
+      </place>
+      <transition id="o5_proc">
+        <name>
+          <text>Process</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>12.0</timeDelay>
+          <delayMeanValue>12.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1840" y="70"/>
+        </graphics>
+      </transition>
+      <arc id="a_o5_q_o5_proc" source="o5_q" target="o5_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o5_free_o5_proc" source="o5_free" target="o5_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o5_proc_o5_free" source="o5_proc" target="o5_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_o5_proc_o5_done" source="o5_proc" target="o5_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks>
+        <link sourceElement="1" sourceElementId="g_out" sourceObject="0" targetElement="0" targetElementId="o1_q" targetObject="1" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="o1_j" sourceObject="1" targetElement="0" targetElementId="o2_q" targetObject="2" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="o1_b" sourceObject="1" targetElement="0" targetElementId="o3_q" targetObject="3" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="o2_done" sourceObject="2" targetElement="0" targetElementId="o4_j" targetObject="4" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="o3_done" sourceObject="3" targetElement="1" targetElementId="o4_b" targetObject="4" type="placeFusion"/>
+        <link sourceElement="4" sourceElementId="o4_dmgout" sourceObject="4" targetElement="0" targetElementId="o5_q" targetObject="5" type="placeFusion"/>
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>
